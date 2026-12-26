@@ -1,0 +1,29 @@
+import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+
+export default function PerformanceChart({ data = [], loading = false }) {
+  return (
+    <section className="panel chart-panel">
+      <div className="panel-heading">
+        <div><h2>أداء المرضى</h2><p>متوسط الأداء المعرفي خلال الأسابيع الأخيرة</p></div>
+        <span className="select-chip">آخر 7 أسابيع</span>
+      </div>
+      {loading ? (
+        <div className="chart-empty" role="status">جاري تحميل بيانات الأداء...</div>
+      ) : data.length === 0 ? (
+        <div className="chart-empty">لا تتوفر بيانات أداء زمنية من النظام حالياً.</div>
+      ) : (
+        <div className="chart-wrap">
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={data} margin={{ top: 12, right: 8, left: -18, bottom: 0 }}>
+              <CartesianGrid vertical={false} stroke="#E6EEF5" />
+              <XAxis dataKey="name" tick={{ fill: '#7A8B9B', fontSize: 11 }} axisLine={false} tickLine={false} />
+              <YAxis domain={[0, 100]} tick={{ fill: '#7A8B9B', fontSize: 11 }} axisLine={false} tickLine={false} />
+              <Tooltip />
+              <Line type="monotone" dataKey="value" stroke="#159A9C" strokeWidth={3} dot={{ r: 4, fill: '#fff', stroke: '#159A9C', strokeWidth: 2 }} />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
+      )}
+    </section>
+  );
+}

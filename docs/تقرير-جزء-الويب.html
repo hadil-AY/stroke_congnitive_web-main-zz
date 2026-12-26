@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="تقرير مشروع بوابة المعالج في منصة التأهيل المعرفي">
+  <title>تقرير جزء الويب | منصة التأهيل المعرفي</title>
+  <style>
+    :root{--navy:#14345b;--blue:#1769aa;--teal:#139a9a;--ink:#27364a;--muted:#66758a;--line:#dce5ef;--paper:#fff;--wash:#f2f6fa;--soft:#eaf4fb}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--wash);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9}
+    .page{max-width:1000px;margin:34px auto;padding:0 20px 50px}
+    header{background:linear-gradient(130deg,#123456,#1769aa);border-radius:18px;color:#fff;padding:42px 48px;box-shadow:0 14px 32px #1b46751c}
+    .eyebrow{font-size:13px;letter-spacing:.04em;color:#c7e6fa;margin:0 0 8px}
+    h1{font-size:32px;line-height:1.4;margin:0 0 12px}
+    header p{max-width:740px;margin:0;color:#e5f1fb;font-size:16px}
+    .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+    .meta span{border:1px solid #ffffff55;background:#ffffff12;padding:5px 12px;border-radius:20px;font-size:13px}
+    nav,.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-top:20px;padding:22px 28px}
+    nav h2{font-size:17px;margin:0 0 8px;color:var(--navy)}
+    nav ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 30px;margin:0;padding-right:22px}
+    a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+    .card h2{font-size:22px;color:var(--navy);margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+    .card h3{font-size:17px;color:var(--blue);margin:18px 0 5px}
+    p{margin:7px 0 12px}
+    ul{margin:7px 0;padding-right:23px}
+    li{padding-right:3px;margin:3px 0}
+    .lead{font-size:16px}
+    .callout{border-right:4px solid var(--teal);background:#effafa;padding:12px 16px;border-radius:8px;margin:15px 0}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+    .mini{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:13px 16px}
+    .mini b{display:block;color:var(--navy);margin-bottom:3px}
+    table{border-collapse:collapse;width:100%;margin:13px 0;font-size:14px}
+    th,td{padding:9px 11px;text-align:right;border:1px solid var(--line);vertical-align:top}
+    th{background:#edf4fa;color:var(--navy)}
+    code{direction:ltr;unicode-bidi:embed;background:#f0f3f7;border-radius:4px;padding:1px 5px;font-family:Consolas,monospace;font-size:.92em}
+    pre{direction:ltr;text-align:left;overflow:auto;background:#17283b;color:#eff6ff;padding:15px;border-radius:9px;line-height:1.6;font-size:13px}
+    .steps{counter-reset:step;list-style:none;padding:0}
+    .steps li{counter-increment:step;position:relative;padding:8px 48px 8px 8px;border-bottom:1px dashed var(--line)}
+    .steps li:before{content:counter(step);position:absolute;right:5px;top:8px;width:29px;height:29px;border-radius:50%;background:var(--soft);color:var(--blue);font-weight:700;text-align:center;line-height:29px}
+    .badge{display:inline-block;background:#e6f5f3;color:#087a75;border-radius:20px;padding:1px 9px;font-size:12px;white-space:nowrap}
+    footer{color:var(--muted);text-align:center;font-size:13px;padding:22px 10px}
+    @media(max-width:650px){.page{margin:12px auto;padding:0 10px 30px}header{padding:28px 22px}h1{font-size:26px}.card,nav{padding:18px}.grid,nav ol{grid-template-columns:1fr}table{font-size:12px}th,td{padding:7px}}
+    @media print{body{background:#fff;font-size:12pt}.page{max-width:none;margin:0;padding:0}header,.card,nav{box-shadow:none;break-inside:avoid}header{border-radius:0;padding:26px 30px}.card,nav{margin-top:12px}a{color:inherit;text-decoration:none}footer{padding:10px}.no-print{display:none}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <p class="eyebrow">مشروع منصة التأهيل المعرفي</p>
+      <h1>تقرير جزء الويب<br>بوابة المعالج</h1>
+      <p>يعرض هذا التقرير الجزء الخاص بموقع الويب الموجّه للمعالج، والصفحات التي يتكوّن منها، وكيف تنتقل البيانات بين الواجهة والخادم وقاعدة البيانات.</p>
+    </header>
+
+    <nav aria-label="فهرس التقرير"><h2>محتويات التقرير</h2><ol>
+      <li><a href="#intro">مقدمة وهدف الجزء</a></li><li><a href="#tech">التقنيات المستخدمة</a></li>
+      <li><a href="#pages">صفحات بوابة المعالج</a></li><li><a href="#flow">سير العمل</a></li>
+      <li><a href="#data">البيانات وواجهات API</a></li><li><a href="#run">تشغيل الموقع</a></li>
+      <li><a href="#checks">ما تم التحقق منه</a></li><li><a href="#limits">حدود النسخة الحالية</a></li>
+    </ol></nav>
+
+    <section class="card" id="intro">
+      <h2>1. مقدمة وهدف الجزء</h2>
+      <p class="lead">بوابة المعالج هي واجهة ويب تساعد المعالج على متابعة المرضى وتنظيم عناصر برنامج التأهيل المعرفي من مكان واحد. صُممت لتعرض المعلومات الأساسية، وتسهّل الوصول إلى ملفات المرضى والتمارين والجلسات والتقييمات.</p>
+      <p>يركّز هذا التقرير على بوابة الويب والخادم الذي يزوّدها بالبيانات. لا يتناول تصميم تطبيق الهاتف أو شاشاته؛ يذكر الربط بينهما فقط عند شرح نقطة استقبال نتائج التمارين الموجودة في الخادم.</p>
+    </section>
+
+    <section class="card" id="tech">
+      <h2>2. التقنيات المستخدمة</h2>
+      <div class="grid">
+        <div class="mini"><b>واجهة المستخدم</b>React لبناء الصفحات، وVite لتشغيل الواجهة وتجهيز نسخة البناء.</div>
+        <div class="mini"><b>التنقل والتصميم</b>React Router للتنقل بين الصفحات، وCSS لتنسيق الواجهة باللغة العربية واتجاه الكتابة من اليمين إلى اليسار.</div>
+        <div class="mini"><b>الخادم</b>FastAPI لاستقبال طلبات الويب وتقديم البيانات بصيغة JSON، مع توثيق تفاعلي عبر Swagger.</div>
+        <div class="mini"><b>قاعدة البيانات</b>SQLAlchemy للتعامل مع قاعدة البيانات. الإعداد الافتراضي في نسخة المشروع يستخدم SQLite ويضيف بيانات تجريبية عند التشغيل الأول.</div>
+      </div>
+    </section>
+
+    <section class="card" id="pages">
+      <h2>3. صفحات بوابة المعالج</h2>
+      <p>تظهر الصفحات ضمن تخطيط موحّد يحتوي على قائمة جانبية وشريط علوي. من القائمة يستطيع المستخدم الانتقال إلى الأقسام التالية:</p>
+      <table><thead><tr><th>الصفحة</th><th>وظيفتها في الموقع</th><th>مصدر المعلومات</th></tr></thead><tbody>
+        <tr><td>الرئيسية / لوحة التحكم</td><td>عرض عدد المرضى والجلسات وحالات المتابعة، مع ملخص للجلسات والتوصيات.</td><td>واجهة لوحة التحكم في الـAPI.</td></tr>
+        <tr><td>المرضى</td><td>البحث والتصفية، إضافة مريض، وفتح ملفه.</td><td>سجلات المرضى من قاعدة البيانات.</td></tr>
+        <tr><td>ملف المريض</td><td>عرض بيانات المريض والخطة والتمارين المرتبطة والجلسات ونتائج التقييم.</td><td>طلب تفاصيل المريض حسب رقم السجل.</td></tr>
+        <tr><td>التمارين</td><td>استعراض التمارين حسب المجال والبحث عنها وإضافتها إلى خطة مريض.</td><td>مكتبة التمارين ومعرّفاتها الثابتة.</td></tr>
+        <tr><td>الجلسات</td><td>عرض الجلسات المسجلة وجدولة جلسة جديدة.</td><td>سجلات الجلسات في الخادم.</td></tr>
+        <tr><td>التقييمات</td><td>عرض التقييمات وإنشاء موعد تقييم جديد ومراجعة النتيجة عند توفرها.</td><td>سجلات التقييمات ودرجات المجالات.</td></tr>
+        <tr><td>التقارير</td><td>عرض نتائج التقييم المكتملة والبحث فيها وطباعتها أو تصديرها إلى CSV.</td><td>نتائج التقييمات المسجلة.</td></tr>
+        <tr><td>التحليلات</td><td>حساب متوسط الدرجات وأعداد المرضى والجلسات وعرض ملخص لكل مريض.</td><td>بيانات المرضى والجلسات والتقييمات.</td></tr>
+        <tr><td>الإشعارات</td><td>عرض التنبيهات وتحديد إشعار واحد أو جميع الإشعارات كمقروءة.</td><td>سجلات الإشعارات في قاعدة البيانات.</td></tr>
+        <tr><td>الإعدادات</td><td>تعديل بيانات الملف الشخصي وتفضيلات الإشعارات والمظهر وحفظها.</td><td>إعدادات المعالج المحفوظة في الخادم.</td></tr>
+      </tbody></table>
+    </section>
+
+    <section class="card" id="flow">
+      <h2>4. سير العمل في الموقع</h2>
+      <ol class="steps">
+        <li>يفتح المعالج الموقع، فتظهر لوحة التحكم ضمن التخطيط الرئيسي.</li>
+        <li>ينتقل إلى صفحة المرضى لعرض القائمة أو البحث عن مريض، ويمكنه إضافة سجل تجريبي جديد.</li>
+        <li>يفتح ملف المريض لمراجعة بياناته والخطة والسجلات المتاحة.</li>
+        <li>من مكتبة التمارين يختار تمريناً ويضيفه إلى خطة المريض باستخدام رقم سجله.</li>
+        <li>يستطيع جدولة جلسة أو تقييم جديد، ثم تظهر السجلات المحفوظة في صفحاتها وفي ملف المريض.</li>
+        <li>تعرض صفحات التقارير والتحليلات ملخصاً محسوباً من النتائج المتوفرة، ويمكن طباعة النتائج أو تنزيلها بصيغة CSV.</li>
+      </ol>
+      <div class="callout">معرّفات المجالات المعرفية ثابتة بين أجزاء المشروع: <code>memory</code>، <code>attention</code>، <code>reaction_speed</code>، <code>problem_solving</code>، و<code>visual_perception</code>. الاسم العربي مخصص للعرض، أما المعرّف فيستخدم عند تبادل البيانات.</div>
+    </section>
+
+    <section class="card" id="data">
+      <h2>5. البيانات وواجهات API</h2>
+      <p>تتصل الواجهة بالخادم عبر دوال موجودة في خدمة API داخل المشروع. عنوان الخادم الافتراضي هو <code>http://localhost:8000/api</code>، ويمكن تغييره من إعداد <code>VITE_API_URL</code>. يبدأ الخادم عند التشغيل بإنشاء الجداول وتحميل بيانات تجريبية إذا كانت قاعدة البيانات فارغة.</p>
+      <table><thead><tr><th>نوع البيانات</th><th>أمثلة على المسارات المستخدمة</th></tr></thead><tbody>
+        <tr><td>لوحة التحكم</td><td><code>GET /api/therapist/dashboard</code></td></tr>
+        <tr><td>المرضى وملفاتهم</td><td><code>GET /api/therapist/patients</code>، <code>POST /api/therapist/patients</code>، <code>GET /api/therapist/patients/{id}</code></td></tr>
+        <tr><td>التمارين والخطط</td><td><code>GET /api/therapist/exercises</code>، <code>POST /api/therapist/patients/{id}/plan/exercises/{exerciseId}</code></td></tr>
+        <tr><td>الجلسات والتقييمات</td><td><code>GET/POST /api/therapist/sessions</code>، <code>GET/POST /api/therapist/assessments</code></td></tr>
+        <tr><td>الإشعارات والإعدادات</td><td><code>GET /api/therapist/notifications</code>، <code>PATCH /api/therapist/notifications/{id}/read</code>، <code>GET/PUT /api/therapist/settings</code></td></tr>
+      </tbody></table>
+      <p>تعرض صفحة الخادم <code>/docs</code> تفاصيل الطلبات والاستجابات وتجربة المسارات. توجد أيضاً واجهة تستقبل نتائج التمارين تحت <code>POST /api/therapist/patient-app/results</code> كجزء من تجهيز التكامل، بينما هذا التقرير يشرح بوابة الويب فقط.</p>
+    </section>
+
+    <section class="card" id="run">
+      <h2>6. تشغيل الموقع محلياً</h2>
+      <h3>تشغيل الخادم</h3>
+      <p>من مجلد <code>backend</code> في نافذة الأوامر:</p>
+      <pre>.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000</pre>
+      <h3>تشغيل واجهة الويب</h3>
+      <p>من مجلد <code>frontend</code> في نافذة أوامر ثانية:</p>
+      <pre>npm run dev</pre>
+      <p>بعد ظهور عنوان Vite، يفتح الموقع عادةً على <code>http://localhost:5173</code>. ويمكن فتح توثيق الخادم على <code>http://localhost:8000/docs</code>.</p>
+    </section>
+
+    <section class="card" id="checks">
+      <h2>7. ما تم التحقق منه</h2>
+      <ul>
+        <li>تم بناء واجهة الويب بنجاح باستخدام أمر <code>npm run build</code>.</li>
+        <li>تم التحقق من إمكانية استيراد تطبيق FastAPI في بيئة المشروع.</li>
+        <li>تعرض الواجهة حالة التحميل والأخطاء عند تعذر جلب البيانات، وتوفر إجراءات تحديث في الصفحات التي تقرأ بيانات الخادم.</li>
+      </ul>
+      <p>هذه نتائج تحقق البناء والاستيراد، ولا تعني أن جميع وظائف الموقع اختُبرت يدوياً مع كل سيناريو.</p>
+    </section>
+
+    <section class="card" id="limits">
+      <h2>8. حدود النسخة الحالية</h2>
+      <ul>
+        <li>البيانات الموجودة في قاعدة SQLite تجريبية ومخصصة للتطوير والعرض.</li>
+        <li>لا يوجد حالياً تسجيل دخول وصلاحيات مستخدمين في بوابة المعالج.</li>
+        <li>صفحة التقييمات تتيح جدولة تقييم؛ إدخال نتيجة التقييم ومراجعتها يتطلب بيانات نتائج مسجلة.</li>
+        <li>التوصيات الظاهرة في لوحة التحكم مبنية على حالة المريض المسجلة، وليست ناتجة عن نموذج ذكاء اصطناعي مدرّب.</li>
+        <li>إعدادات الإشعارات تحفظ تفضيلات المستخدم، لكنها لا ترسل بريداً أو تنبيهات خارج الموقع.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

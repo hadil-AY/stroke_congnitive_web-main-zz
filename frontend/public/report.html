@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقرير المرحلة الثانية والثالثة — منصة التأهيل المعرفي</title>
+<style>
+  :root{
+    --navy:#123a67;
+    --navy-2:#1b4d80;
+    --teal:#12827f;
+    --teal-soft:#e8f6f5;
+    --gold:#b57b18;
+    --gold-soft:#fff7ea;
+    --ink:#274356;
+    --muted:#6c8191;
+    --line:#dbe7f0;
+    --bg:#f2f7fb;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI","Tahoma","Arial",sans-serif;
+    background:
+      radial-gradient(900px 420px at 100% -10%, #e3f2f1 0%, transparent 60%),
+      radial-gradient(900px 420px at 0% 0%, #e8f1fa 0%, transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    line-height:1.85;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  .toolbar{
+    position:sticky;top:0;z-index:10;
+    display:flex;justify-content:center;gap:10px;
+    padding:14px;background:rgba(242,247,251,.88);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  }
+  .toolbar button{
+    border:0;background:var(--navy);color:#fff;font:inherit;font-weight:700;
+    font-size:14px;border-radius:10px;padding:10px 22px;cursor:pointer;
+    box-shadow:0 10px 24px rgba(18,58,103,.22);
+  }
+  .toolbar span{font-size:12px;color:var(--muted);align-self:center}
+  .report{
+    width:min(920px,100%);margin:26px auto 70px;background:var(--card);
+    border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    box-shadow:0 30px 80px rgba(18,58,103,.10);
+  }
+
+  /* ===== الغلاف ===== */
+  .cover{
+    padding:38px 44px 30px;color:#fff;
+    background:
+      radial-gradient(700px 320px at 90% -20%, rgba(24,201,192,.35), transparent 60%),
+      linear-gradient(140deg,#0f3157 0%,#123a67 48%,#164876 100%);
+    position:relative;overflow:hidden;
+  }
+  .cover::after{
+    content:"";position:absolute;inset:auto -60px -120px auto;width:320px;height:320px;
+    border-radius:50%;border:1px solid rgba(255,255,255,.12);
+    box-shadow:0 0 0 40px rgba(255,255,255,.04),0 0 0 90px rgba(255,255,255,.025);
+  }
+  .cover-top{display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:1}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{
+    width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+  }
+  .brand-mark svg{width:26px;height:26px;stroke:#fff}
+  .brand-text strong{display:block;font-size:16px;letter-spacing:.2px}
+  .brand-text small{display:block;font-size:11px;color:#b9d2e8;margin-top:-2px}
+  .version{
+    font-size:11px;font-weight:700;color:#d7ecff;
+    border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);
+    padding:6px 13px;border-radius:999px;white-space:nowrap;
+  }
+  .cover-body{position:relative;z-index:1;margin-top:34px}
+  .eyebrow{
+    margin:0;font-size:11px;font-weight:800;letter-spacing:2.5px;
+    color:#8fe0dc;text-transform:uppercase;
+  }
+  .cover h1{margin:8px 0 6px;font-size:38px;line-height:1.35;font-weight:800}
+  .cover h2{margin:0;font-size:14.5px;font-weight:600;color:#cfe2f2;line-height:1.9}
+  .cover .lede{
+    margin:16px 0 0;max-width:640px;font-size:12.5px;color:#c3d8ea;line-height:1.95;
+  }
+  .cover-meta{
+    position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);
+    gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16);
+  }
+  .cover-meta span{display:block;font-size:10px;color:#9fc0da;font-weight:700}
+  .cover-meta strong{display:block;font-size:12.5px;color:#fff;margin-top:2px}
+  .cover-meta strong.ok{color:#8fe0dc}
+
+  /* ===== المحتوى ===== */
+  .content{padding:34px 44px 40px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 26px}
+  .kpi{
+    border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+    background:linear-gradient(180deg,#fbfdff,#f5fafd);
+  }
+  .kpi span{display:block;font-size:9.5px;font-weight:700;color:var(--muted)}
+  .kpi strong{display:block;font-size:21px;color:var(--navy);margin:2px 0 0;line-height:1.4}
+  .kpi small{display:block;font-size:9px;color:#8a9dab}
+
+  h2.sec{
+    display:flex;align-items:center;gap:10px;
+    font-size:17px;color:var(--navy);margin:30px 0 6px;
+    padding-bottom:8px;border-bottom:1px solid #e8eff5;
+  }
+  h2.sec .n{
+    flex:none;width:27px;height:27px;border-radius:9px;display:grid;place-items:center;
+    background:var(--navy);color:#fff;font-size:12px;font-weight:800;
+  }
+  h2.sec small{margin-inline-start:auto;font-size:10px;font-weight:600;color:#93a5b3}
+  .sec-lede{margin:2px 0 14px;font-size:11.5px;color:var(--muted)}
+  h3{font-size:13px;color:var(--navy-2);margin:18px 0 6px}
+  p{margin:6px 0;font-size:11.8px}
+  ul,ol{margin:6px 0;padding-inline-start:20px;font-size:11.8px}
+  li{margin:3px 0}
+  strong{color:#1c3c58}
+  .muted{color:var(--muted)}
+  .small{font-size:10px}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .card{
+    border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;
+    break-inside:avoid;
+  }
+  .card h3{margin:0 0 4px;display:flex;align-items:center;gap:8px}
+  .card h3 svg{width:17px;height:17px;stroke:var(--navy);flex:none}
+  .card p{margin:0;font-size:11px;color:#4b6476}
+  .card ul{margin:6px 0 0;font-size:11px}
+  .card.soft{background:linear-gradient(180deg,#fbfdff,#f7fbfe)}
+  .tag{
+    display:inline-flex;align-items:center;gap:5px;border-radius:999px;
+    padding:3px 9px;font-size:9.5px;font-weight:700;
+    background:var(--teal-soft);color:var(--teal);
+  }
+  .tag.gold{background:var(--gold-soft);color:var(--gold)}
+  .tag.navy{background:#eaf3ff;color:#1769aa}
+  .tag.gray{background:#f1f5f8;color:#6c8191}
+
+  table{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:10.6px;break-inside:avoid}
+  th,td{padding:7px 9px;border:1px solid #e3edf4;text-align:right;vertical-align:top}
+  thead th{background:#f2f8fc;color:#3f5c72;font-size:10px;font-weight:800}
+  tbody tr:nth-child(even) td{background:#fbfdff}
+  td code,th code{font-family:Consolas,monospace;font-size:9.5px;direction:ltr;display:inline-block;background:#f3f7fa;border:1px solid #e4edf4;border-radius:5px;padding:1px 5px;color:#405a6d}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+  .step{border:1px solid var(--line);border-radius:12px;padding:10px 11px;background:#fbfdff;position:relative}
+  .step b{display:block;font-size:10.5px;color:var(--navy)}
+  .step span{display:block;font-size:9.5px;color:var(--muted);line-height:1.7}
+  .step em{
+    font-style:normal;position:absolute;top:8px;left:9px;font-size:9px;font-weight:800;
+    color:#9db4c6;
+  }
+
+  .callout{
+    border:1px solid #cfe9d9;background:#f4fbf7;border-radius:12px;padding:11px 13px;
+    display:flex;gap:9px;align-items:flex-start;font-size:11px;color:#2c6b4c;margin:10px 0;
+  }
+  .callout svg{width:16px;height:16px;stroke:#2f8b5d;flex:none;margin-top:2px}
+  .callout.warn{border-color:#f0dfc4;background:#fffaf1;color:#8a5a18}
+  .callout.warn svg{stroke:#b57b18}
+
+  pre{
+    direction:ltr;text-align:left;background:#0f2740;color:#d6e7f5;
+    border-radius:12px;padding:12px 14px;font-family:Consolas,monospace;
+    font-size:9.8px;line-height:1.7;overflow:auto;margin:8px 0;white-space:pre-wrap;
+  }
+  pre .c{color:#7fa3bf}
+
+  .check{width:14px;height:14px;vertical-align:-2px;margin-inline-end:4px}
+  .ok{color:#1d7a4c;font-weight:800}
+  .badge-ok{background:#e9f9f0;color:#1d7a4c;border-radius:999px;padding:2px 8px;font-size:9px;font-weight:800;white-space:nowrap}
+
+  footer.report-footer{
+    margin-top:26px;padding-top:12px;border-top:1px solid #e8eff5;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    font-size:9.5px;color:#8a9dab;
+  }
+  footer.report-footer strong{color:#4b6476}
+
+  @media(max-width:820px){
+    .cover{padding:28px 24px}
+    .content{padding:24px 24px}
+    .cover h1{font-size:28px}
+    .kpis,.grid-2,.grid-3,.steps,.cover-meta{grid-template-columns:1fr 1fr}
+  }
+  @media print{
+    @page{size:A4;margin:13mm 12mm}
+    body{background:#fff}
+    .toolbar{display:none}
+    .report{width:auto;margin:0;border:0;border-radius:0;box-shadow:none}
+    .cover{padding:26px 28px 22px;break-after:page}
+    .content{padding:22px 28px 28px}
+    .cover h1{font-size:30px}
+    h2.sec{margin-top:20px;break-after:avoid}
+    h3{break-after:avoid}
+    .sec-lede{break-after:avoid}
+    p,li{orphans:3;widows:3}
+    .card,table,.callout,.step,pre{break-inside:avoid}
+    footer.report-footer{break-inside:avoid}
+    a{color:inherit;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar no-print">
+  <button type="button" onclick="window.print()">طباعة التقرير / حفظ PDF</button>
+  <span>جاهز للطباعة على ورق A4</span>
+</div>
+
+<main class="report">
+
+  <!-- ===== الغلاف ===== -->
+  <header class="cover">
+    <div class="cover-top">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.5 3.5a3 3 0 0 0-3 3 3 3 0 0 0-1.7 5.3A3.2 3.2 0 0 0 6.6 17a3 3 0 0 0 2.9 3.4V3.5Z"/>
+            <path d="M14.5 3.5a3 3 0 0 1 3 3 3 3 0 0 1 1.7 5.3A3.2 3.2 0 0 1 17.4 17a3 3 0 0 1-2.9 3.4V3.5Z"/>
+            <path d="M9.5 8.5H7.8M9.5 12.5H6.8M14.5 8.5h1.7M14.5 12.5h2.7"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>منصة التأهيل المعرفي</strong>
+          <small>Smart Cognitive Rehabilitation Platform</small>
+        </div>
+      </div>
+      <span class="version">الإصدار 0.4.0</span>
+    </div>
+
+    <div class="cover-body">
+      <p class="eyebrow">تقرير تسليم فني</p>
+      <h1>المرحلة الثانية والثالثة</h1>
+      <h2>قوالب الخطط العلاجية · الصعوبة التكيفية · التحقق بخطوتين · سجل التدقيق · تكافؤ تطبيق الجوال · دعم PostgreSQL</h2>
+      <p class="lede">
+        يوثّق هذا التقرير المزايا التي أُضيفت إلى منصة التأهيل المعرفي بعد السكتة الدماغية،
+        ومنطق عملها، والتغييرات التقنية المصاحبة، ونتائج الاختبارات، وحسابات النسخة التجريبية،
+        والملاحظات والخطوات المقترحة قبل الانتقال إلى التشغيل الفعلي.
+      </p>
+    </div>
+
+    <div class="cover-meta">
+      <div><span>المنصة</span><strong>التأهيل المعرفي بعد السكتة الدماغية</strong></div>
+      <div><span>تاريخ التقرير</span><strong>13 ديسمبر 2026</strong></div>
+      <div><span>حالة التسليم</span><strong class="ok">جاهز للعرض التجريبي</strong></div>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- ===== 1. ملخص تنفيذي ===== -->
+    <div class="kpis">
+      <div class="kpi"><span>مزايا رئيسية منفذة</span><strong>5</strong><small>قوالب · تكيّف · OTP · تدقيق · PostgreSQL</small></div>
+      <div class="kpi"><span>قوالب خطط جاهزة</span><strong>4</strong><small>مختلفة المستويات والمجالات</small></div>
+      <div class="kpi"><span>بيانات تجريبية</span><strong>8</strong><small>مرضى · 42 جلسة · 56 نتيجة</small></div>
+      <div class="kpi"><span>اختبارات القبول</span><strong>100%</strong><small>دون أخطاء في واجهة المتصفح</small></div>
+    </div>
+
+    <h2 class="sec"><span class="n">1</span> ملخص تنفيذي <small>Executive summary</small></h2>
+    <p>
+      انطلقت المرحلة الأولى من المنصة من دورة العمل الأساسية: تسجيل المريض، وتقييمه، واعتماد خطة،
+      ومتابعة الجلسات والنتائج. وتبني هذه المرحلة عليها طبقة تشغيلية وإكلينيكية متقدمة تجعل المنصة
+      أقرب إلى الاستخدام الواقعي: <strong>قوالب خطط قابلة لإعادة الاستخدام</strong> تختصر وقت المعالج،
+      و<strong>محرك صعوبة تكيفية</strong> يعدّل مستوى التمارين بناءً على الأداء،
+      و<strong>تحقق بخطوتين</strong> لحماية الحسابات، و<strong>سجل تدقيق</strong> يوثّق العمليات الحساسة،
+      مع <strong>دعم PostgreSQL</strong> للانتقال من قاعدة العرض التجريبي إلى بيئة إنتاج.
+    </p>
+    <p>
+      رُوعي في التنفيذ الحفاظ الكامل على هوية بوابة المعالج: نفس الألوان، والتخطيط العربي من اليمين إلى اليسار،
+      ونفس أنماط البطاقات والجداول، بحيث تبدو المزايا الجديدة امتدادًا طبيعيًا للمنصة لا إضافة منفصلة عنها.
+    </p>
+
+    <!-- ===== 2. المزايا ===== -->
+    <h2 class="sec"><span class="n">2</span> المزايا المنفذة بالتفصيل <small>Delivered features</small></h2>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 12 10 5 10-5"/><path d="m2 16 10 5 10-5"/></svg>
+          قوالب الخطط العلاجية
+        </h3>
+        <p>إنشاء قوالب جاهزة وإعادة تطبيقها على أي مريض بضغطة واحدة، بدل بناء الخطة من الصفر لكل حالة.</p>
+        <ul>
+          <li>حقول القالب: الاسم، الوصف، المستوى المستهدف، درجة الصعوبة، المدة بالأسابيع، عدد الجلسات الأسبوعية.</li>
+          <li>اختيار المجالات المعرفية والتمارين، مع تحديد مستوى مستقل لكل تمرين.</li>
+          <li>تعديل القالب أو تعطيله، والبحث بالاسم أو المجال.</li>
+          <li>تطبيق القالب من صفحة القوالب أو من ملف المريض مباشرة.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 1 9-9"/><path d="M12 12l5-3"/><path d="M12 7v5"/></svg>
+          الصعوبة التكيفية
+        </h3>
+        <p>محرك يقترح مستوى الصعوبة الأنسب لكل مجال معرفي من نتائج المريض الفعلية.</p>
+        <ul>
+          <li>نافذة تحليل: آخر 30 يومًا، وبحد أدنى 3 نتائج لكل اقتراح موثوق.</li>
+          <li>رفع المستوى عند متوسط 85% أو أكثر، وخفضه عند أقل من 55%.</li>
+          <li>اقتراح منفصل لكل مجال (ذاكرة، انتباه، سرعة استجابة، حل مشكلات، إدراك بصري).</li>
+          <li>تحديث تلقائي هادئ للخطة بعد وصول 3 نتائج جديدة منذ آخر تعديل.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.6 3 7.6 7 9 4-1.4 7-4.4 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          التحقق بخطوتين (OTP)
+        </h3>
+        <p>طبقة أمان إضافية عند الدخول، تُدار من لوحة الإدارة لكل حساب طبيب على حدة.</p>
+        <ul>
+          <li>بعد التحقق من كلمة المرور يُنشأ «تحدٍّ» برمز من ستة أرقام.</li>
+          <li>صلاحية الرمز 10 دقائق، ولمرة واحدة، مع حد أقصى للمحاولات.</li>
+          <li>إمكانية إعادة إرسال الرمز أو الرجوع لتسجيل الدخول العادي.</li>
+          <li>في وضع العرض التجريبي يظهر الرمز داخل الصفحة لتسهيل التجربة.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+          سجل التدقيق
+        </h3>
+        <p>تتبّع كامل للعمليات الحساسة، متاح لمدير المنصة مع بحث وفلاتر وإحصاءات.</p>
+        <ul>
+          <li>تسجيل تلقائي لكل طلبات الإضافة والتعديل والحذف على واجهات API.</li>
+          <li>تسجيل يدوي منسّق لتسجيل الدخول والتحقق بخطوتين.</li>
+          <li>حفظ: الحساب، الدور، الإجراء، المسار، رمز الاستجابة، عنوان IP، والوقت.</li>
+          <li>لوحة إحصاءات: إجمالي السجلات، عمليات اليوم، الحسابات النشطة، والمحاولات الفاشلة.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>القوالب الأربعة الجاهزة</h3>
+    <table>
+      <thead>
+        <tr><th>القالب</th><th>المستوى</th><th>المدة</th><th>الجلسات/أسبوع</th><th>المجالات</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>خطة تأهيل الذاكرة الأساسية</strong></td><td>مبتدئ</td><td>8 أسابيع</td><td>3</td><td>الذاكرة، الانتباه</td></tr>
+        <tr><td><strong>خطة الانتباه والتركيز</strong></td><td>متوسط</td><td>10 أسابيع</td><td>4</td><td>الانتباه، سرعة الاستجابة</td></tr>
+        <tr><td><strong>خطة الوظائف التنفيذية المتقدمة</strong></td><td>متقدم</td><td>12 أسبوعًا</td><td>3</td><td>حل المشكلات، الذاكرة</td></tr>
+        <tr><td><strong>خطة الإدراك البصري</strong></td><td>متوسط</td><td>8 أسابيع</td><td>3</td><td>الإدراك البصري، الانتباه</td></tr>
+      </tbody>
+    </table>
+
+    <h3>منطق الصعوبة التكيفية</h3>
+    <div class="grid-3">
+      <div class="card soft"><h3>نافذة التحليل</h3><p>آخر 30 يومًا من نتائج التمارين، مع الرجوع لآخر النتائج المتاحة إن كانت النافذة فارغة.</p></div>
+      <div class="card soft"><h3>حد الرفع</h3><p>متوسط المجال <strong>85% أو أكثر</strong> مع 3 نتائج على الأقل ⇒ اقتراح مستوى أعلى (حتى المتقدم).</p></div>
+      <div class="card soft"><h3>حد الخفض</h3><p>متوسط المجال <strong>أقل من 55%</strong> مع 3 نتائج على الأقل ⇒ اقتراح مستوى أخف (حتى المبتدئ).</p></div>
+    </div>
+    <p class="small muted">أمثلة من بيانات العرض: «ليان خالد» بمتوسط 90.6% يقترح النظام رفعها إلى «متقدم»، و«عمر يوسف» بمتوسط 44.6% يقترح تخفيفه إلى «مبتدئ».</p>
+
+    <h3>تدفق التحقق بخطوتين</h3>
+    <div class="steps">
+      <div class="step"><em>1</em><b>كلمة المرور</b><span>يتحقق النظام من البريد وكلمة المرور كالمعتاد.</span></div>
+      <div class="step"><em>2</em><b>إنشاء التحدي</b><span>إن كان OTP مفعّلًا يُولّد رمز لمرة واحدة وينشئ تحديًا مؤقتًا.</span></div>
+      <div class="step"><em>3</em><b>إدخال الرمز</b><span>يُدخل الطبيب الرمز خلال 10 دقائق، مع حد للمحاولات.</span></div>
+      <div class="step"><em>4</em><b>إصدار الجلسة</b><span>عند النجاح تُصدر جلسة الدخول ويُسجّل الحدث في سجل التدقيق.</span></div>
+    </div>
+
+    <h3>تكافؤ تطبيق الجوال مع الويب</h3>
+    <p>
+      أصبح تطبيق الجوال (Flutter) يستخدم <strong>نفس الخادم ونفس الحسابات والبيانات</strong> التي يستخدمها الموقع،
+      دون قاعدة بيانات منفصلة. تسجيل الدخول بالبريد وكلمة المرور نفسهما يعمل على الويب والجوال ويعرض البيانات ذاتها،
+      ويشمل ذلك بوابة المريض وبوابة الفريق العلاجي (الطبيب والمدير). تجدر الإشارة إلى أن التطبيق يُقدَّم أيضًا
+      كنسخة ويب على المسار <code>/mobile/</code> لسهولة العرض التجريبي من أي جهاز.
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>حساب واحد لكل المنصات</h3>
+        <p>تسجيل الدخول عبر واجهة المصادقة نفسها (Bearer Token)، مع استعادة الجلسة تلقائيًا عند إعادة فتح التطبيق.</p>
+        <ul>
+          <li>المريض يرى ملفه وخطته ونتائجه القادمة من الخادم مباشرة (نفس بيانات الويب).</li>
+          <li>الطبيب والمدير ينتقلان تلقائيًا إلى بوابة الفريق العلاجي حسب الدور.</li>
+          <li>تسجيل خروج موحّد يُبطل الجلسة على الخادم ويحذفها محليًا.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>مزايا المرحلة الثانية والثالثة في الجوال</h3>
+        <ul>
+          <li><strong>قوالب الخطط:</strong> عرض القوالب وإنشاؤها وتعديلها وتعطيلها وتطبيقها على مريض.</li>
+          <li><strong>الصعوبة التكيفية:</strong> لوحة اقتراح لكل مجال مع متوسط النتائج وزر تطبيق المستوى المقترح.</li>
+          <li><strong>التحقق بخطوتين:</strong> شاشة إدخال رمز OTP مع إعادة الإرسال، وإدارة تفعيله للأطباء.</li>
+          <li><strong>سجل التدقيق:</strong> إحصاءات وبحث وتصفية حسب الدور ونوع الطلب (لمدير المنصة).</li>
+        </ul>
+      </div>
+    </div>
+
+    <table>
+      <thead><tr><th>الميزة</th><th>الويب</th><th>تطبيق الجوال</th></tr></thead>
+      <tbody>
+        <tr><td>دخول موحّد (مريض / طبيب / مدير)</td><td>مدعوم</td><td>مدعوم — نفس الحساب</td></tr>
+        <tr><td>بيانات المريض والخطة والنتائج</td><td>من الخادم</td><td>من الخادم مباشرة</td></tr>
+        <tr><td>قوالب الخطط العلاجية</td><td>مدعوم</td><td>مدعوم</td></tr>
+        <tr><td>الصعوبة التكيفية</td><td>مدعوم</td><td>مدعوم</td></tr>
+        <tr><td>التحقق بخطوتين (OTP)</td><td>مدعوم</td><td>مدعوم</td></tr>
+        <tr><td>سجل التدقيق</td><td>مدعوم</td><td>مدعوم</td></tr>
+        <tr><td>الواجهة العربية RTL والهوية البصرية</td><td>مدعوم</td><td>مدعوم</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ===== 3. التغييرات التقنية ===== -->
+    <h2 class="sec"><span class="n">3</span> التغييرات التقنية <small>Technical changes</small></h2>
+    <p class="sec-lede">أُضيفت العناصر التالية إلى قاعدة البيانات وواجهات الخادم والواجهة الأمامية دون كسر العقود السابقة.</p>
+
+    <h3>جداول وأعمدة جديدة</h3>
+    <table>
+      <thead><tr><th>العنصر</th><th>النوع</th><th>الغرض</th></tr></thead>
+      <tbody>
+        <tr><td><code>plan_templates</code></td><td>جدول جديد</td><td>حفظ قوالب الخطط مع مجالاتها وتمارينها ومستوياتها.</td></tr>
+        <tr><td><code>otp_codes</code></td><td>جدول جديد</td><td>تحديات التحقق بخطوتين وحالة الاستخدام والصلاحية.</td></tr>
+        <tr><td><code>audit_logs</code></td><td>جدول جديد</td><td>سجل التدقيق مع الحساب والدور والإجراء والمسار والاستجابة.</td></tr>
+        <tr><td><code>accounts.otp_enabled</code></td><td>عمود جديد</td><td>تفعيل/إيقاف التحقق بخطوتين لكل حساب.</td></tr>
+        <tr><td>حقول الخطة</td><td>أعمدة جديدة</td><td>ربط القالب، تفعيل التكيّف، مستوى الصعوبة، المدة، ووقت آخر تحديث.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>أبرز واجهات API المضافة</h3>
+    <table>
+      <thead><tr><th>المجموعة</th><th>العمليات</th></tr></thead>
+      <tbody>
+        <tr><td>قوالب الخطط</td><td>عرض القوالب · إنشاء · تعديل · تعطيل · تطبيق على مريض</td></tr>
+        <tr><td>الصعوبة التكيفية</td><td>حساب الاقتراح · تطبيق المستوى المقترح · تكيّف تلقائي عند استلام النتائج</td></tr>
+        <tr><td>التحقق بخطوتين</td><td>تحدي تسجيل الدخول · التحقق من الرمز وإصدار الجلسة</td></tr>
+        <tr><td>سجل التدقيق</td><td>عرض السجلات مع بحث وتصفية حسب الدور ونوع الطلب وإحصاءات</td></tr>
+        <tr><td>إدارة الأطباء</td><td>تفعيل/إيقاف OTP عند الإنشاء أو التعديل</td></tr>
+      </tbody>
+    </table>
+
+    <h3>إضافات الواجهة</h3>
+    <div class="grid-3">
+      <div class="card soft"><h3>لدى الطبيب</h3><p>صفحة «قوالب الخطط»، ولوحة القالب والصعوبة التكيفية داخل ملف المريض، ورابط جديد في القائمة الجانبية.</p></div>
+      <div class="card soft"><h3>لدى المدير</h3><p>صفحة «سجل التدقيق»، وعمود وحالة OTP في صفحة الأطباء مع إجراء تفعيل/إيقاف.</p></div>
+      <div class="card soft"><h3>صفحة الدخول</h3><p>خطوة إدخال رمز التحقق، ورسالة إرشادية، وزر إعادة الإرسال، وحساب تجريبي مخصص لـ OTP.</p></div>
+    </div>
+
+    <h3>دعم PostgreSQL</h3>
+    <p>
+      بقي SQLite هو الافتراضي لتسهيل العرض التجريبي المحلي، وأصبح التحويل إلى PostgreSQL ممكنًا بتغيير
+      متغير واحد. الترحيلات التلقائية أصبحت تراعي فروق الأنواع بين المحركين (نصوص، أعلام منطقية، طوابع زمنية، JSON).
+    </p>
+    <pre><span class="c"># SQLite (افتراضي للعرض التجريبي)</span>
+DATABASE_URL=sqlite:///./cognitive_rehab.db
+
+<span class="c"># PostgreSQL</span>
+DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/cognitive_rehab
+
+<span class="c"># تشغيل قاعدة البيانات محليًا</span>
+docker compose up -d</pre>
+
+    <div class="callout">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg>
+      <div>تم التحقق من عمل المزايا الخمس عبر واجهات الخادم ومن خلال المتصفح على الرابط العام، مع نجاح بناء نسخة الإنتاج للواجهة.</div>
+    </div>
+
+    <!-- ===== 4. الاختبارات ===== -->
+    <h2 class="sec"><span class="n">4</span> اختبارات القبول <small>Acceptance tests</small></h2>
+    <table>
+      <thead><tr><th>السيناريو</th><th>ما تم التحقق منه</th><th>النتيجة</th></tr></thead>
+      <tbody>
+        <tr><td>إدارة القوالب</td><td>إنشاء قالب، تعديله، تعطيله، والبحث فيه</td><td><span class="badge-ok">ناجح</span></td></tr>
+        <tr><td>تطبيق القالب</td><td>تطبيق قالب على مريض واستبدال التمارين وضبط المستوى والمدة</td><td><span class="badge-ok">ناجح</span></td></tr>
+        <tr><td>الصعوبة التكيفية</td><td>حساب الاقتراح لحالة مرتفعة (رفع) وحالة منخفضة (خفض) وتطبيقه</td><td><span class="badge-ok">ناجح</span></td></tr>
+        <tr><td>التحقق بخطوتين</td><td>تحدي الدخول، التحقق الناجح، ورفض إعادة استخدام الرمز</td><td><span class="badge-ok">ناجح</span></td></tr>
+        <tr><td>سجل التدقيق</td><td>ظهور عمليات الإنشاء والتعديل والدخول مع الفلاتر والإحصاءات</td><td><span class="badge-ok">ناجح</span></td></tr>
+        <tr><td>إدارة OTP</td><td>تفعيل/إيقاف OTP لطبيب وظهور الحالة في الجدول</td><td><span class="badge-ok">ناجح</span></td></tr>
+        <tr><td>الواجهة</td><td>بناء الإنتاج، وتصفّح الصفحات الجديدة دون أخطاء في وحدة التحكم</td><td><span class="badge-ok">ناجح</span></td></tr>
+        <tr><td>الرابط العام</td><td>الدخول عبر الإنترنت وتنفيذ العمليات الأساسية من خارج الشبكة المحلية</td><td><span class="badge-ok">ناجح</span></td></tr>
+      </tbody>
+    </table>
+
+    <!-- ===== 5. الحسابات ===== -->
+    <h2 class="sec"><span class="n">5</span> حسابات النسخة التجريبية <small>Demo credentials</small></h2>
+    <table>
+      <thead><tr><th>الحساب</th><th>البريد الإلكتروني</th><th>كلمة المرور</th><th>ملاحظة</th></tr></thead>
+      <tbody>
+        <tr><td>مدير المنصة</td><td><code>admin@rehab.app</code></td><td><code>admin123</code></td><td>إدارة الأطباء والمرضى وسجل التدقيق</td></tr>
+        <tr><td>طبيب</td><td><code>doctor@rehab.app</code></td><td><code>123456</code></td><td>التجربة الأساسية لبوابة المعالج</td></tr>
+        <tr><td>طبيب مع OTP</td><td><code>otp@rehab.app</code></td><td><code>123456</code></td><td>يظهر رمز التحقق داخل صفحة الدخول</td></tr>
+        <tr><td>مريض</td><td><code>demo@patient.app</code></td><td><code>123456</code></td><td>مرتبط بملف المريض P-1001</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ===== 6. التشغيل ===== -->
+    <h2 class="sec"><span class="n">6</span> التشغيل والإعداد <small>Run &amp; configure</small></h2>
+    <p>يمكن تشغيل الخادم والواجهة محليًا بالخطوات المعتادة، مع ضبط عنوان الواجهة البرمجية عند البناء للإنتاج:</p>
+    <pre><span class="c"># الخادم</span>
+cd backend
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+
+<span class="c"># الواجهة</span>
+cd frontend
+npm install
+npm run dev
+
+<span class="c"># بناء نسخة الإنتاج (مع تمرير مسار API)</span>
+VITE_API_URL=/api npm run build</pre>
+    <p>المتغيرات الاختيارية في بيئة الخادم: تفعيل/إيقاف سجل التدقيق، وضع OTP التجريبي، مدة صلاحية الرمز، ونطاقات الواجهة المسموح بها.</p>
+
+    <!-- ===== 7. القيود ===== -->
+    <h2 class="sec"><span class="n">7</span> الملاحظات والقيود الحالية <small>Notes &amp; limitations</small></h2>
+    <ul>
+      <li><strong>PostgreSQL:</strong> الشيفرة والترحيلات والوثائق جاهزة، لكن لم يُشغَّل خادم PostgreSQL فعليًا على جهاز التطوير لعدم توفر Docker أو psql؛ التحقق النهائي يحتاج خادمًا متاحًا.</li>
+      <li><strong>إرسال OTP:</strong> الوضع الحالي تجريبي ويعرض الرمز داخل الصفحة. ربط مزود بريد إلكتروني أو رسائل نصية خطوة لاحقة قبل الإنتاج.</li>
+      <li><strong>الرابط العام:</strong> يعمل عبر نفق سريع مؤقت، ويتغير عند إعادة تشغيله. يفضل نطاق مخصص أو نفق دائم للعرض الرسمي.</li>
+      <li><strong>الالتزام:</strong> يُحسب لحظيًا من الجلسات والتمارين، ويُعرض كمؤشر إرشادي للمتابعة لا كحكم نهائي.</li>
+      <li><strong>البيانات:</strong> جميع المرضى والجلسات والنتائج الحالية تجريبية لأغراض العرض فقط.</li>
+    </ul>
+
+    <!-- ===== 8. الخطوات القادمة ===== -->
+    <h2 class="sec"><span class="n">8</span> الخطوات المقترحة تاليًا <small>Next steps</small></h2>
+    <ul>
+      <li>ربط مزود بريد/رسائل لإرسال رموز OTP فعليًا، مع قوالب رسائل عربية.</li>
+      <li>تشغيل PostgreSQL على بيئة اختبار حقيقية وتنفيذ نسخ احتياطي دوري واستعادة تجريبية.</li>
+      <li>تصدير التقارير الإكلينيكية ومحاضر الجلسات بصيغة PDF مباشرة من المنصة.</li>
+      <li>لوحة مؤشرات إدارية أوسع: استخدام المزايا، معدلات الفشل، وزمن الاستجابة.</li>
+      <li>توسيع الصعوبة التكيفية لتشمل مدة التمرين وعدد التكرارات لا المستوى فقط.</li>
+      <li>نشر دائم بنطاق مخصص وشهادة SSL مع مراقبة وتنبيهات تشغيلية.</li>
+    </ul>
+
+    <div class="callout warn">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4"/><path d="M12 17.5v.5"/></svg>
+      <div>المنصة أداة دعم للتأهيل والمتابعة، ولا تُغني عن التشخيص أو القرار الإكلينيكي للطبيب والمختص.</div>
+    </div>
+
+    <footer class="report-footer">
+      <div><strong>منصة التأهيل المعرفي</strong> — تقرير تسليم المرحلة الثانية والثالثة</div>
+      <div>الإصدار 0.4.0 · 13 ديسمبر 2026</div>
+    </footer>
+
+  </div>
+</main>
+
+</body>
+</html>

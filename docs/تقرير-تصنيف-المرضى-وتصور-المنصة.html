@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تقرير مشروع التأهيل المعرفي</title>
+  <style>
+    :root { --navy:#123b66; --teal:#168d8b; --ink:#263b4d; --line:#d9e5ec; --pale:#f3f8fb; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#edf3f7; color:var(--ink); font-family:Tahoma,Arial,sans-serif; line-height:1.9; }
+    main { width:min(850px,calc(100% - 32px)); margin:28px auto; background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+    header { padding:24px 32px; color:#fff; background:linear-gradient(120deg,#103b68,#147c91); }
+    h1 { margin:0; font-size:25px; }
+    section { padding:20px 32px; border-bottom:1px solid var(--line); }
+    h2 { margin:0 0 8px; color:var(--navy); font-size:20px; }
+    ul { margin:5px 0 0; padding-right:23px; }
+    li { margin:5px 0; }
+    li::marker { color:var(--teal); }
+    code { direction:ltr; unicode-bidi:embed; font-family:Consolas,monospace; color:#075d83; }
+    @media(max-width:600px) { main { width:100%; margin:0; border-radius:0; } header,section { padding:19px 20px; } h1 { font-size:22px; } }
+    @media print { body { background:#fff; } main { width:100%; margin:0; border:0; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header><h1>مشروع منصة التأهيل المعرفي بعد السكتة الدماغية</h1></header>
+
+    <section>
+      <h2>1. تصورنا عن المنصة</h2>
+      <ul>
+        <li>بعد إصابة المريض بالسكتة الدماغية، يتلقى العلاج والرعاية الطبية في المستشفى.</li>
+        <li>بعد استقرار حالته وقدرته على بدء التأهيل، يطلب الطبيب من المريض التسجيل في المنصة.</li>
+        <li>ينشئ المريض حسابه ويجري اختباراً معرفياً أولياً داخل المنصة.</li>
+        <li>يراجع الطبيب أو المعالج نتائج الاختبار، ويحدد نقاط القوة والضعف والمستوى التدريبي المناسب.</li>
+        <li>يضع الطبيب أو المعالج الخطة العلاجية والتمارين المناسبة، ويبدأ المريض بتنفيذها في المركز أو من المنزل حسب الخطة.</li>
+        <li>أثناء التمارين وبعدها، يسجل التطبيق أداء المريض، مثل الإجابات الصحيحة والأخطاء والوقت والنتيجة.</li>
+        <li>يراجع المعالج هذه النتائج ويعيد تقييم المريض دوريًا، ثم يقرر استمرار الخطة أو تعديل التمارين ومستوى صعوبتها.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. أساس تصنيف المريض</h2>
+      <ul>
+        <li>يُقيَّم المريض باختبارات معرفية مناسبة، مثل MoCA أو OCS، ويختار المختص الاختبار حسب حالة المريض.</li>
+        <li>تُراجع نتائج مجالات مثل الذاكرة والانتباه واللغة والإدراك البصري، مع مراعاة العمر والتعليم واللغة والعوامل التي قد تؤثر في الاختبار.</li>
+        <li>يفسر المختص التقييم الأولي ويحدد مستوى بداية التدريب والتمارين المناسبة.</li>
+        <li>بعد بدء التمارين، يستفيد المعالج من نتائج التطبيق والتقييمات الدورية لمعرفة تقدم المريض وتعديل مستوى التدريب.</li>
+        <li>مستويات مبتدئ ومتوسط ومتقدم تصف صعوبة التدريب في المنصة، ولا تمثل تشخيصاً طبياً.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. قاعدة بيانات السكتة الدماغية المستخدمة</h2>
+      <ul>
+        <li>اسم مجموعة البيانات هو <code>healthcare-dataset-stroke-data.csv</code>.</li>
+        <li>تضم 5,110 سجلات وحقولاً مثل العمر والجنس وارتفاع ضغط الدم وأمراض القلب ومستوى الجلوكوز ومؤشر كتلة الجسم والتدخين.</li>
+        <li>يوضح الحقل <code>stroke</code> ما إذا كان السجل يتضمن سكتة دماغية.</li>
+        <li>تفيد هذه البيانات في دراسة عوامل مرتبطة بالسكتة، لكنها لا تحتوي على نتائج اختبارات معرفية؛ لذلك لا تحدد مستوى التأهيل أو صعوبة التمارين.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
